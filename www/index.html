@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Lirex Mix Radio</title>
+  <link rel="stylesheet" href="css/style.css?v=12" />
+</head>
+<body>
+  <div class="stage">
+    <!-- pedal -->
+    <div class="pedal" id="pedal">
+
+      <!-- ===================== top zone ===================== -->
+      <div class="top-zone">
+
+        <!-- small controls sit in the empty gaps beside the mid knob -->
+        <button class="info-btn" id="infoBtn" type="button" title="About &amp; help" aria-label="about">i</button>
+        <button class="reset-btn" id="resetBtn" type="button" title="Reset settings" aria-label="reset">&#8635;</button>
+
+        <!-- display (wrapper carries the drop-shadow; screen carries the notch mask) -->
+        <div class="display-wrap">
+        <div class="display">
+          <div class="vu vu-left" id="vuLeft"></div>
+          <div class="display-core">
+            <div class="meris-mark" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="disp-title"><span id="dispTitle">multi voice</span></div>
+            <div class="disp-preset"><span id="dispPreset">01</span></div>
+          </div>
+          <div class="vu vu-right" id="vuRight"></div>
+
+          <div class="disp-foot disp-foot-left">
+            <div class="df-val" id="pitchLval">-9m2</div>
+            <div class="df-lbl">pitch L</div>
+          </div>
+          <div class="disp-foot disp-foot-right">
+            <div class="df-val" id="pitchRval">5m2</div>
+            <div class="df-lbl">pitch R</div>
+          </div>
+        </div>
+        </div>
+
+        <!-- knob matrix -->
+        <div class="knob-wrap k-balance">
+          <div class="knob knob-sm knob-black" data-knob="left" data-min="0" data-max="100" data-value="50" title="Balance L/R">
+            <div class="knob-face"><span class="knob-tick"></span></div>
+          </div>
+          <div class="knob-label">balance</div>
+        </div>
+
+        <!-- mid: white knob nestled in the display notch -->
+        <div class="knob-wrap k-mid">
+          <div class="knob knob-lg knob-white" data-knob="time" data-min="0" data-max="100" data-value="50" title="Mid frequencies">
+            <div class="knob-face"><span class="knob-tick"></span></div>
+          </div>
+          <div class="knob-label">mid</div>
+        </div>
+
+        <div class="knob-wrap k-boost">
+          <div class="knob knob-sm knob-black" data-knob="right" data-min="0" data-max="100" data-value="50" title="Input boost">
+            <div class="knob-face"><span class="knob-tick"></span></div>
+          </div>
+          <div class="knob-label">boost</div>
+        </div>
+
+        <div class="knob-wrap k-treble">
+          <div class="knob knob-sm knob-black" data-knob="mod" data-min="0" data-max="100" data-value="50" title="Treble">
+            <div class="knob-face"><span class="knob-tick"></span></div>
+          </div>
+          <div class="knob-label">treble</div>
+        </div>
+
+        <!-- station: big knob with side brackets -->
+        <div class="knob-wrap k-station">
+          <span class="arc arc-l"></span>
+          <span class="arc arc-r"></span>
+          <div class="knob knob-lg knob-black" data-knob="preset" data-min="0" data-max="100" data-value="0" title="Station select">
+            <div class="knob-face"><span class="knob-tick"></span></div>
+          </div>
+          <div class="knob-label">station</div>
+        </div>
+
+        <div class="knob-wrap k-bass">
+          <div class="knob knob-sm knob-black" data-knob="feedback" data-min="0" data-max="100" data-value="50" title="Bass">
+            <div class="knob-face"><span class="knob-tick"></span></div>
+          </div>
+          <div class="knob-label">bass</div>
+        </div>
+      </div>
+
+      <!-- ===================== footswitch bar ===================== -->
+      <div class="bottom-zone">
+        <div class="foot-grid">
+
+          <div class="foot-col">
+            <div class="foot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 14 4 9 9 4"></polyline>
+                <path d="M20 19v-6a4 4 0 0 0-4-4H4"></path>
+              </svg>
+            </div>
+            <div class="led led-on" id="ledRec"></div>
+            <button class="footsw" id="swRec" type="button"><span class="fs-inner"></span></button>
+            <div class="foot-label">rec / overdub</div>
+          </div>
+
+          <div class="foot-col">
+            <div class="foot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <polygon points="7 5 19 12 7 19"></polygon>
+              </svg>
+            </div>
+            <div class="led" id="ledPlay"></div>
+            <button class="footsw" id="swPlay" type="button"><span class="fs-inner"></span></button>
+            <div class="foot-label">play / stop</div>
+          </div>
+
+          <div class="foot-col">
+            <div class="foot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </div>
+            <div class="led" id="ledFx1"></div>
+            <button class="footsw" id="swFx1" type="button"><span class="fs-inner"></span></button>
+            <div class="foot-label">loop fx 1</div>
+          </div>
+
+          <div class="foot-col">
+            <div class="foot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </div>
+            <div class="led led-on" id="ledFx2"></div>
+            <button class="footsw" id="swFx2" type="button"><span class="fs-inner"></span></button>
+            <div class="foot-label">loop fx 2</div>
+          </div>
+
+        </div>
+        <div class="brand"><span class="brand-meris">Lirex</span><span class="brand-lvx">mix</span></div>
+
+        <!-- hidden anchor kept for the search binding -->
+        <span id="tunerLabel" hidden></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- search overlay (tuner) -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-box">
+      <div class="search-head">
+        <span class="search-title">tuner — search a station</span>
+        <button class="search-close" id="searchClose" type="button" aria-label="close">×</button>
+      </div>
+      <form class="search-form" id="searchForm">
+        <input class="search-input" id="searchInput" type="text" autocomplete="off"
+               placeholder="Type a station name… e.g. quran, jazz, iraq" />
+        <button class="search-go" type="submit">Search</button>
+      </form>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- info / about overlay -->
+  <div class="info-overlay" id="infoOverlay" hidden>
+    <div class="info-box">
+      <div class="info-head">
+        <span class="info-title">About Lirex Mix Radio</span>
+        <button class="info-close" id="infoClose" type="button" aria-label="close">×</button>
+      </div>
+
+      <div class="info-dev">
+        <div class="info-dev-name">Bareq Maher</div>
+        <a class="info-dev-link" id="devLink" href="https://github.com/bareqmaher-arch" target="_blank" rel="noopener">
+          github.com/bareqmaher-arch
+        </a>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-title">Find a station</div>
+        <p class="info-text">Tap the black screen, type a station name (e.g. <em>quran, jazz, iraq</em>) and pick a result to play it.</p>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-title">Controls</div>
+        <ul class="info-list">
+          <li><b>station</b> — turn to switch station</li>
+          <li><b>volume</b> — use the phone's volume buttons</li>
+          <li><b>bass · mid · treble</b> — 3-band equalizer</li>
+          <li><b>balance</b> — left / right balance</li>
+          <li><b>boost</b> — input gain boost</li>
+          <li><b>play / stop</b> — play or stop the stream</li>
+          <li><b>loop fx 1 / loop fx 2</b> — previous / next station</li>
+          <li><b>rec / overdub</b> — add to favorites</li>
+          <li><b>↻</b> (top-right) — reset the knobs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- audio elements: graph (CORS + effects) and direct (wider compatibility) -->
+  <audio id="playerGraph" crossorigin="anonymous" preload="none"></audio>
+  <audio id="playerDirect" preload="none"></audio>
+  <script src="js/app.js?v=11"></script>
+</body>
+</html>

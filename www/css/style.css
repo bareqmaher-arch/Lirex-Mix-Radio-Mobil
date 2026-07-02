@@ -1,0 +1,871 @@
+:root {
+  --frame-1: #e6e6e6;
+  --frame-2: #cfcfcf;
+  --frame-3: #b6b6b6;
+  --panel: #f7f7f5;
+  --panel-edge: #e2e2df;
+  --display-bg: #0b0b0d;
+  --display-text: #f2f4f7;
+  --display-dim: #8b9099;
+  --knob-black-1: #3a3a3a;
+  --knob-black-2: #131313;
+  --knob-white-1: #fdfdfd;
+  --knob-white-2: #dcdcda;
+  --led-on: #ff5f28;
+  --led-off: #a6a6a6;
+  --label: #8c8c8c;
+  --metal-1: #f4f4f4;
+  --metal-2: #cfcfcf;
+  --metal-3: #9a9a9a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at 50% 30%, #efefef 0%, #dcdcdc 60%, #cfcfcf 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  min-height: 100vh;
+}
+
+.stage {
+  width: 100%;
+  max-width: 940px;
+}
+
+/* ===================== الجهاز ===================== */
+.pedal {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 940 / 660;
+  border-radius: 34px;
+  padding: 16px;
+  background:
+    linear-gradient(180deg, #ededed 0%, #d7d7d7 45%, #c4c4c4 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.22),
+    0 26px 50px rgba(0, 0, 0, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* حافة معدنية داخلية دقيقة حول اللوحات */
+.pedal::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+/* ===================== المنطقة العلوية ===================== */
+.top-zone {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  gap: 14px;
+}
+
+.side-panel,
+.center-panel {
+  background: linear-gradient(180deg, #fbfbfa 0%, var(--panel) 55%, #efefec 100%);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--panel-edge);
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 22px 10px;
+}
+
+.center-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 18px;
+  background: linear-gradient(180deg, #fbfbfa 0%, var(--panel) 60%, #efefec 100%);
+  min-width: 0; /* يمنع المحتوى الطويل من توسيع العمود */
+}
+
+/* ===================== الشاشة ===================== */
+.display {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 140% at 50% 0%, #17181c 0%, #0b0b0d 55%, #060607 100%);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  align-items: center;
+  padding: 14px 8px 26px;
+  overflow: hidden;
+}
+
+.display-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;   /* يسمح للعمود بالانكماش بدل التمدد */
+  width: 100%;
+}
+
+/* شعار meris المنسوج المصغّر */
+.meris-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #24262b;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 5px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.meris-mark span {
+  background: linear-gradient(180deg, #f4f5f7, #c9ccd2);
+  border-radius: 1px;
+}
+.meris-mark span:nth-child(2),
+.meris-mark span:nth-child(3) { opacity: 0.55; }
+
+.disp-title {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+}
+.disp-title > span {
+  display: inline-block;
+  color: var(--display-text);
+  font-size: clamp(15px, 2.2vw, 23px);
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-shadow: 0 0 8px rgba(180, 200, 255, 0.15);
+}
+/* التمرير الأفقي للأسماء الطويلة (بدل توسيع الواجهة) */
+.disp-title.scroll { text-align: left; }
+.disp-title.scroll > span {
+  padding-left: 100%;
+  animation: marquee var(--marq, 12s) linear infinite;
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+.disp-preset {
+  margin-top: 2px;
+  min-width: 46px;
+  padding: 3px 12px;
+  border: 1.5px solid #6a6f78;
+  border-radius: 7px;
+  color: var(--display-text);
+  font-size: clamp(14px, 2vw, 20px);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* نصوص أسفل الشاشة */
+.disp-foot {
+  position: absolute;
+  bottom: 8px;
+  color: var(--display-dim);
+  line-height: 1.1;
+}
+.disp-foot-left { left: 12px; text-align: left; }
+.disp-foot-right { right: 12px; text-align: right; }
+.df-val { font-size: clamp(10px, 1.5vw, 14px); font-weight: 600; color: #cfd3da; }
+.df-lbl { font-size: clamp(8px, 1.2vw, 11px); }
+
+/* عدّادات VU النقطية */
+.vu {
+  align-self: stretch;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 2px;
+  padding: 4px 6px;
+  height: 100%;
+}
+.vu .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #2b2d33;
+  justify-self: center;
+  transition: background 0.08s linear, box-shadow 0.08s linear;
+}
+.vu .dot.lit {
+  background: #aeb3bd;
+  box-shadow: 0 0 4px rgba(180, 190, 210, 0.5);
+}
+
+/* ===================== شريط المقابض ===================== */
+.center-knobs {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding-top: 14px;
+}
+
+.preset-wrap {
+  position: relative;
+  padding: 0 14px;
+}
+.bracket {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-60%);
+  font-size: 34px;
+  color: #cfcfca;
+  font-weight: 300;
+  line-height: 1;
+}
+.bracket-l { left: -6px; }
+.bracket-r { right: -6px; }
+
+/* ===================== المقابض ===================== */
+.knob-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.knob {
+  position: relative;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+.knob:active { cursor: grabbing; }
+
+.knob-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.knob-tick {
+  position: absolute;
+  top: 8%;
+  width: 3px;
+  height: 26%;
+  border-radius: 2px;
+}
+
+/* الأحجام */
+.knob-xl { width: 92px; height: 92px; }
+.knob-lg { width: 76px; height: 76px; }
+.knob-sm { width: 52px; height: 52px; }
+
+/* مقبض أسود */
+.knob-black {
+  background:
+    radial-gradient(circle at 50% 32%, #4a4a4a 0%, #232323 42%, #0e0e0e 100%);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 2px 3px rgba(255, 255, 255, 0.16),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.6);
+}
+.knob-black .knob-tick {
+  background: linear-gradient(180deg, #f2f2f2, #c7c7c7);
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.4);
+}
+
+/* مقبض أبيض */
+.knob-white {
+  background:
+    radial-gradient(circle at 50% 30%, var(--knob-white-1) 0%, #f0f0ee 45%, var(--knob-white-2) 100%);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.knob-white .knob-tick {
+  background: linear-gradient(180deg, #2c2c2c, #111);
+}
+
+.knob-label {
+  font-size: 12.5px;
+  color: var(--label);
+  letter-spacing: 0.3px;
+  text-align: center;
+  user-select: none;
+}
+
+/* ===================== المنطقة السفلية ===================== */
+.bottom-zone {
+  position: relative;
+  background: linear-gradient(180deg, #fbfbfa 0%, var(--panel) 55%, #eeeeeb 100%);
+  border-radius: 20px;
+  border: 1px solid var(--panel-edge);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.12);
+  padding: 18px 26px 22px;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.switch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: 118px;
+}
+
+/* LED */
+.led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #d6d6d6, var(--led-off) 70%, #7c7c7c 100%);
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.4);
+}
+.led.led-on {
+  background: radial-gradient(circle at 40% 35%, #ffd0b0, var(--led-on) 55%, #d63f10 100%);
+  box-shadow: 0 0 8px 1px rgba(255, 95, 40, 0.75), inset 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+/* الأزرار الدواسة المعدنية */
+.footsw {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 50% 34%, #ffffff 0%, #e5e5e5 30%, #bdbdbd 68%, #9a9a9a 100%);
+  box-shadow:
+    0 5px 9px rgba(0, 0, 0, 0.32),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 7px rgba(0, 0, 0, 0.28),
+    0 0 0 3px #d3d3d3,
+    0 0 0 4px #b0b0b0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.fs-inner {
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 38%, #fbfbfb 0%, #dedede 40%, #b8b8b8 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+}
+.footsw:active,
+.footsw.pressed {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 2px 5px rgba(0, 0, 0, 0.3),
+    0 0 0 3px #d3d3d3,
+    0 0 0 4px #b0b0b0;
+}
+
+.between-label {
+  flex: 1 1 auto;
+  text-align: center;
+  color: var(--label);
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+  margin-top: -14px;
+  user-select: none;
+}
+.between-label .arrow {
+  color: #bcbcbc;
+  font-size: 13px;
+  margin: 0 3px;
+}
+
+/* الشعار */
+.brand {
+  position: absolute;
+  right: 22px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9a9a9a;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+.brand-lvx {
+  border: 1px solid #b6b6b6;
+  border-radius: 3px;
+  padding: 0 5px;
+  font-size: 11px;
+}
+
+/* زر إعادة الضبط */
+.reset-btn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 6;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #b0b0b0;
+  background: radial-gradient(circle at 50% 34%, #fdfdfd 0%, #e2e2e2 55%, #bfbfbf 100%);
+  color: #6f6f6f;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 0.06s ease, color 0.1s ease;
+}
+.reset-btn:hover { color: var(--led-on); }
+.reset-btn:active { transform: translateY(1px) rotate(-90deg); }
+
+/* info / about button — mirror of the reset button, on the left */
+.info-btn {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 6;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #b0b0b0;
+  background: radial-gradient(circle at 50% 34%, #fdfdfd 0%, #e2e2e2 55%, #bfbfbf 100%);
+  color: #6f6f6f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 0.06s ease, color 0.1s ease;
+}
+.info-btn:hover { color: var(--led-on); }
+.info-btn:active { transform: translateY(1px); }
+
+/* info / about overlay */
+.info-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 12, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 18px;
+}
+.info-overlay[hidden] { display: none; }
+
+.info-box {
+  width: min(460px, 92vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #17181c 0%, #0d0e11 100%);
+  border: 1px solid #2a2c33;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  padding: 18px;
+  color: #e8eaee;
+}
+.info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.info-title { font-size: 15px; color: #aeb3bd; letter-spacing: 0.3px; }
+.info-close {
+  background: none; border: none; color: #9a9fa8;
+  font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px;
+}
+.info-close:hover { color: #fff; }
+
+.info-dev {
+  text-align: center;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #101116;
+  border: 1px solid #23252c;
+  border-radius: 12px;
+}
+.info-dev-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #f2f4f7;
+  letter-spacing: 0.4px;
+}
+.info-dev-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--led-on);
+  text-decoration: none;
+  word-break: break-all;
+}
+.info-dev-link:hover { text-decoration: underline; }
+
+.info-section { margin-bottom: 12px; }
+.info-section-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #7f8590;
+  margin-bottom: 6px;
+}
+.info-text { font-size: 13.5px; line-height: 1.5; color: #cfd3da; }
+.info-text em { color: #eef0f3; font-style: normal; }
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.info-list li {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #cfd3da;
+  padding-left: 12px;
+  position: relative;
+}
+.info-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 8px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--led-on);
+}
+.info-list b { color: #f2f4f7; font-weight: 600; }
+
+/* ===================== طبقة البحث ===================== */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 12, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.search-overlay[hidden] { display: none; }
+
+.search-box {
+  width: min(520px, 92vw);
+  max-height: 80vh;
+  background: linear-gradient(180deg, #17181c 0%, #0d0e11 100%);
+  border: 1px solid #2a2c33;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #e8eaee;
+}
+.search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.search-title { font-size: 14px; color: #aeb3bd; letter-spacing: 0.3px; }
+.search-close {
+  background: none; border: none; color: #9a9fa8;
+  font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px;
+}
+.search-close:hover { color: #fff; }
+
+.search-form { display: flex; gap: 8px; }
+.search-input {
+  flex: 1 1 auto;
+  background: #06070a;
+  border: 1px solid #2f323a;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #f2f4f7;
+  font-size: 14px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--led-on); }
+.search-go {
+  background: linear-gradient(180deg, #ff7a4a, var(--led-on));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 0 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.search-go:active { transform: translateY(1px); }
+
+.search-results {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 40px;
+}
+.search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #121318;
+  border: 1px solid #23252c;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+.search-item:hover { background: #1b1d23; border-color: var(--led-on); }
+.search-item .si-name { font-size: 14px; color: #eef0f3; }
+.search-item .si-tag { font-size: 11px; color: #8b9099; }
+.search-empty { color: #8b9099; font-size: 13px; text-align: center; padding: 10px; }
+
+/* ===================== portrait phone layout ===================== */
+@media (max-width: 640px) {
+  body {
+    padding: 0;
+    align-items: stretch;
+    justify-content: flex-start;
+    background: #e9e9e7;
+  }
+  .stage { max-width: none; }
+
+  /* the pedal becomes a full-height vertical device */
+  .pedal {
+    aspect-ratio: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    border-radius: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 8px calc(env(safe-area-inset-bottom, 0px) + 12px);
+    gap: 10px;
+    background: #e4e4e2;
+    box-shadow: none;
+  }
+  .pedal::before { display: none; }
+
+  /* knob matrix: display (row 1) + 3×2 knob grid */
+  .top-zone {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr auto auto;   /* display row grows to fill the empty space */
+    justify-items: center;
+    align-items: start;
+    column-gap: 6px;
+    row-gap: 20px;
+    /* white rounded container behind the screen + knobs */
+    background: linear-gradient(180deg, #fdfdfc 0%, #f4f4f2 100%);
+    border: 1px solid #e7e7e3;
+    border-radius: 24px;
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.9),
+      0 2px 6px rgba(0, 0, 0, 0.08);
+    padding: 14px 12px 20px;
+  }
+
+  /* -------- display with a semicircular notch carved from the bottom -------- */
+  /* Wrapper carries the drop-shadow (unmasked, so the shadow isn't clipped) and
+     sits above the mid knob; the inner screen carries the notch mask.
+     The shadow therefore follows the notch shape and falls onto the knob. */
+  .display-wrap {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: stretch;             /* fill the flexible display row */
+    width: 100%;
+    z-index: 6;
+    pointer-events: none;            /* clicks pass through to the knob underneath */
+    filter:
+      drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5))
+      drop-shadow(0 7px 11px rgba(0, 0, 0, 0.4));
+  }
+  /* the circle is centred on the display's bottom edge, so a clean half-circle
+     cavity holds the mid knob (as in the original design) */
+  .display {
+    --notch-r: 48px;
+    --notch-drop: 0px;
+    width: 100%;
+    height: 100%;              /* fill the wrapper (which fills the flexible row) */
+    min-height: 300px;
+    border-radius: 18px;
+    padding: 18px 6px 40px;
+    -webkit-mask: radial-gradient(circle var(--notch-r) at 50% calc(100% + var(--notch-drop)), transparent calc(var(--notch-r) - 0.5px), #000 var(--notch-r));
+            mask: radial-gradient(circle var(--notch-r) at 50% calc(100% + var(--notch-drop)), transparent calc(var(--notch-r) - 0.5px), #000 var(--notch-r));
+  }
+  /* re-enable interaction on the screen centre to open the tuner search */
+  .display-core { pointer-events: auto; cursor: pointer; }
+  .disp-title > span { font-size: clamp(19px, 6.4vw, 27px); }
+  .disp-preset { font-size: clamp(16px, 5vw, 22px); }
+  .disp-foot { bottom: 12px; }
+
+  /* placement — exactly like the reference design */
+  .k-balance { grid-column: 1; grid-row: 2; }
+  .k-mid     { grid-column: 2; grid-row: 2; }
+  .k-boost   { grid-column: 3; grid-row: 2; }
+  .k-treble  { grid-column: 1; grid-row: 3; }
+  .k-station { grid-column: 2; grid-row: 3; }
+  .k-bass    { grid-column: 3; grid-row: 3; }
+
+  /* info / reset controls now sit in the empty gaps beside the mid knob */
+  .top-zone > .info-btn,
+  .top-zone > .reset-btn {
+    position: static;
+    grid-row: 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: 15px;
+    z-index: 7;
+  }
+  .top-zone > .info-btn  { grid-column: 1 / 3; }  /* between balance and mid */
+  .top-zone > .reset-btn { grid-column: 2 / 4; }  /* between mid and boost */
+
+  /* the mid knob is centred on the display edge, filling the notch cavity */
+  .k-mid {
+    position: relative;
+    z-index: 5;
+    margin-top: -58px;
+  }
+
+  /* smooth, short side arcs beside the station knob (a real circle segment,
+     not a boxy bordered rectangle — so the curve reads cleanly) */
+  .k-station { position: relative; }
+  .k-station .arc {
+    position: absolute;
+    top: 24px;
+    width: 16px;
+    height: 30px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .k-station .arc-l { left: -9px;  border-left-color: #cfcfca; }
+  .k-station .arc-r { right: -9px; border-right-color: #cfcfca; }
+
+  .knob-wrap { gap: 9px; }
+
+  /* touch-friendly sizes */
+  .knob-xl { width: 112px; height: 112px; }
+  .knob-lg { width: 80px; height: 80px; }
+  .knob-sm { width: 62px; height: 62px; }
+  .knob-label { font-size: 13px; color: #9a9a97; text-align: center; }
+  .bracket { font-size: 42px; color: #d3d3ce; }
+
+  /* -------- footswitch bar -------- */
+  .bottom-zone {
+    flex: 0 0 auto;
+    padding: 12px 6px 14px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fdfdfc 0%, #f3f3f1 100%);
+    border: 1px solid #e6e6e2;
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.9),
+      0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .foot-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 4px 0;
+  }
+  /* thin vertical dividers between switch columns */
+  .foot-col + .foot-col::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 4px; bottom: 22px;
+    width: 1px;
+    background: #e4e4e0;
+  }
+  .foot-icon {
+    width: 22px; height: 22px;
+    color: #8f8f8c;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .foot-icon svg { width: 100%; height: 100%; }
+  .foot-label {
+    font-size: 11.5px;
+    color: #9a9a97;
+    text-align: center;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .footsw { width: 54px; height: 54px; }
+  .brand {
+    position: static;
+    justify-content: flex-end;
+    margin: 8px 10px 0 0;
+  }
+
+  /* tap the display to open the tuner search */
+  .display { cursor: pointer; }
+}
+
+@media (max-width: 380px) {
+  .display { --notch-r: 44px; --notch-drop: 0px; min-height: 268px; }
+  .k-mid { margin-top: -54px; }
+  .k-station .arc { top: 22px; }
+  .knob-lg { width: 72px; height: 72px; }
+  .knob-sm { width: 54px; height: 54px; }
+  .footsw { width: 48px; height: 48px; }
+  .foot-label { font-size: 10.5px; }
+  .foot-icon { width: 20px; height: 20px; }
+}

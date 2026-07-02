@@ -1,0 +1,12 @@
+{
+  "name": "lirex-mix-radio",
+  "version": "1.0.0",
+  "description": "Lirex Mix Radio — internet radio with a pedal-style UI",
+  "private": true,
+  "author": "Bareq Maher",
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/cli": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  }
+}

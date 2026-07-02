@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lirex Mix Radio</string>
+    <string name="title_activity_main">Lirex Mix Radio</string>
+    <string name="package_name">com.lirex.mixradio</string>
+    <string name="custom_url_scheme">com.lirex.mixradio</string>
+</resources>

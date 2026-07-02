@@ -1,0 +1,11 @@
+{
+  "appId": "com.lirex.mixradio",
+  "appName": "Lirex Mix Radio",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#e6e6e6ff"
+  }
+}

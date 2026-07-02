@@ -1,0 +1,17 @@
+[
+  { "name": "SomaFM Groove Salad", "tag": "ambient", "url": "https://ice1.somafm.com/groovesalad-128-mp3" },
+  { "name": "SomaFM Indie Pop Rocks", "tag": "indie", "url": "https://ice1.somafm.com/indiepop-128-mp3" },
+  { "name": "SomaFM Underground 80s", "tag": "synthpop", "url": "https://ice1.somafm.com/u80s-128-mp3" },
+  { "name": "SomaFM DEF CON Radio", "tag": "electronic", "url": "https://ice1.somafm.com/defcon-128-mp3" },
+  { "name": "SomaFM Metal Detector", "tag": "metal", "url": "https://ice1.somafm.com/metal-128-mp3" },
+  { "name": "Radio Paradise Main", "tag": "eclectic", "url": "https://stream.radioparadise.com/mp3-128" },
+  { "name": "Radio Paradise Mellow", "tag": "mellow", "url": "https://stream.radioparadise.com/mellow-128" },
+  { "name": "Radio Paradise Rock", "tag": "rock", "url": "https://stream.radioparadise.com/rock-128" },
+  { "name": "Radio Paradise Global", "tag": "world", "url": "https://stream.radioparadise.com/global-128" },
+  { "name": "FIP", "tag": "french", "url": "https://icecast.radiofrance.fr/fip-midfi.mp3" },
+  { "name": "France Inter", "tag": "talk", "url": "https://icecast.radiofrance.fr/franceinter-midfi.mp3" },
+  { "name": "I Love Radio", "tag": "pop", "url": "https://streams.ilovemusic.de/iloveradio1.mp3" },
+  { "name": "Quran Radio Tarateel", "tag": "quran", "url": "https://Qurango.net/radio/tarateel" },
+  { "name": "Quran Radio Mix", "tag": "quran", "url": "https://Qurango.net/radio/mix" },
+  { "name": "Quran Ahmad Al-Ajmy", "tag": "quran", "url": "https://Qurango.net/radio/ahmad_alajmy" }
+]
